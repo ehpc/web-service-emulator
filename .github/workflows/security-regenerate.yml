@@ -1,0 +1,31 @@
+name: Regenerate compatible security fixes
+on:
+  push:
+    branches: [security/compatible-locks]
+permissions:
+  contents: read
+jobs:
+  update:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Resolve without dependency lifecycle scripts
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'package-lock.json';
+            const content = fs.readFileSync(path).toString('base64');
+            const current = await github.rest.repos.getContent({ owner: context.repo.owner, repo: context.repo.repo, path, ref: context.ref });
+            if (current.data.content.replace(/\s/g, '') !== content) await github.rest.repos.createOrUpdateFileContents({ owner: context.repo.owner, repo: context.repo.repo, path, message: 'Resolve compatible security fixes', content, sha: current.data.sha, branch: context.ref.replace('refs/heads/', '') });
