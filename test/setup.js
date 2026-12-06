@@ -1,9 +1,30 @@
 'use strict';
 
 global.req = path => require(`${__dirname}/../${path}`);
-const chai = require('chai'),
-	request = require('request');
+const chai = require('chai');
 chai.should();
+
+const send = (method, uri, body, headers, json) => {
+	const options = {
+		method: method,
+		headers: json ? Object.assign({
+			'accept': 'application/json',
+			'content-type': 'application/json'
+		}, headers) : headers,
+		body: Buffer.from(json ? JSON.stringify(body) : body)
+	};
+	return global.fetch(uri, options).then(response => response.text()).then(text => {
+		if (json) {
+			try {
+				return JSON.parse(text);
+			}
+			catch (error) {
+				return text;
+			}
+		}
+		return text;
+	});
+};
 
 /**
  * Функция для тестирования POST-запросов
@@ -13,33 +34,8 @@ chai.should();
  * @param {boolean} [json] Принимать и отправлять JSON
  * @returns {Promise}
  */
-global.testPost = (uri, body = '', headers = {}, json = false) => {
-	return new Promise((resolve, reject) => {
-		let options = {
-				uri: uri,
-				method: 'POST',
-				headers: headers
-			};
-		if (json) {
-			options.json = body;
-		}
-		else {
-			options.body = body;
-		}
-		options.headers = headers;
-		request(
-			options,
-			(err, res, body) => {
-				if (err) {
-					reject(err);
-				}
-				else {
-					resolve(body);
-				}
-			}
-		);
-	});
-};
+global.testPost = (uri, body = '', headers = {}, json = false) =>
+	send('POST', uri, body, headers, json);
 
 /**
  * Функция для тестирования PUT-запросов
@@ -49,32 +45,8 @@ global.testPost = (uri, body = '', headers = {}, json = false) => {
  * @param {boolean} [json] Отправлять JSON
  * @returns {Promise}
  */
-global.testPut = (uri, body = '', headers = {}, json = false) => {
-	return new Promise((resolve, reject) => {
-		let options = {
-			uri: uri,
-			method: 'PUT',
-			headers: headers
-		};
-		if (json) {
-			options.json = body;
-		}
-		else {
-			options.body = body;
-		}
-		request(
-			options,
-			(err, res, body) => {
-				if (err) {
-					reject(err);
-				}
-				else {
-					resolve(body);
-				}
-			}
-		);
-	});
-};
+global.testPut = (uri, body = '', headers = {}, json = false) =>
+	send('PUT', uri, body, headers, json);
 
 /**
  * Функция для тестирования GET-запросов
@@ -82,21 +54,5 @@ global.testPut = (uri, body = '', headers = {}, json = false) => {
  * @param {boolean} [json] Принимать JSON
  * @returns {Promise}
  */
-global.testGet = (uri, json = false) => {
-	return new Promise((resolve, reject) => {
-		request(
-			{
-				uri: uri,
-				method: 'GET'
-			},
-			(err, res, body) => {
-				if (err) {
-					reject(err);
-				}
-				else {
-					resolve(json ? JSON.parse(body) : body);
-				}
-			}
-		);
-	});
-};
+global.testGet = (uri, json = false) =>
+	global.fetch(uri).then(response => response.text()).then(body => json ? JSON.parse(body) : body);
