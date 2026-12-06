@@ -1,6 +1,7 @@
 'use strict';
 
-const adminModule = req('modules/admin');
+const adminModule = req('modules/admin'),
+	servicesModule = req('modules/services');
 
 describe('Модуль системы администрирования', function () {
 
@@ -13,7 +14,7 @@ describe('Модуль системы администрирования', funct
 	});
 
 	after(done => {
-		adminModule.stop().then(() => done()).catch(done);
+		adminModule.stop().then(() => servicesModule.stop()).then(() => done()).catch(done);
 	});
 
 	describe('Страница администрирования', () => {
