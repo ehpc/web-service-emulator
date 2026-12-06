@@ -26,7 +26,7 @@
     "grunt": "^1.0.1",
     "grunt-contrib-jshint": "^3.2.0",
     "grunt-jscs": "^3.0.1",
-    "mocha": "^13.0.0"
+    "mocha": "^12.0.3"
   },
   "overrides": {
     "jshint": {
