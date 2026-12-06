@@ -1,4 +1,5 @@
 {
   "recursive": true,
+  "extension": ["js"],
   "require": ["test/setup.js"]
 }
