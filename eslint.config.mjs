@@ -81,7 +81,7 @@ export default [{
     '@stylistic/no-multi-spaces': ['error', {ignoreEOLComments: true}],
     '@stylistic/array-bracket-spacing': ['error', 'never'],
     '@stylistic/computed-property-spacing': ['error', 'never'],
-    '@stylistic/indent': ['error', 'tab'],
+    '@stylistic/indent': ['error', 'tab', {ignoredNodes: ['CallExpression']}],
     '@stylistic/quotes': ['error', 'single'],
     '@stylistic/semi': ['error', 'always'],
     '@stylistic/no-trailing-spaces': 'error',
