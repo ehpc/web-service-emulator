@@ -21,6 +21,7 @@ jobs:
       - name: Resolve without dependency lifecycle scripts
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm update --package-lock-only --ignore-scripts --no-audit --no-fund lodash
       - uses: actions/github-script@v7
         with:
           script: |
