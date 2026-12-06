@@ -32,18 +32,16 @@ module.exports = grunt => {
 				src: jsPaths
 			}
 		},
-		jscs: {
-			src: jsPaths,
-			options: {
-				fix: false,
-				config: '.jscsrc'
+		eslint: {
+			all: {
+				src: jsPaths
 			}
 		}
 	});
 
 	grunt.loadNpmTasks('grunt-contrib-jshint');
-	grunt.loadNpmTasks('grunt-jscs');
+	grunt.loadNpmTasks('grunt-eslint');
 
-	grunt.registerTask('build', ['jshint', 'jscs']);
+	grunt.registerTask('build', ['jshint', 'eslint']);
 
 };
