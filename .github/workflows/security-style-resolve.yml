@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22.23.5'
       - name: Resolve lock without lifecycle scripts
-        run: npm update glob minimatch --package-lock-only --ignore-scripts --no-audit --no-fund
+        run: npm update cli glob minimatch --package-lock-only --ignore-scripts --no-audit --no-fund
       - uses: actions/upload-artifact@v4
         with:
           name: emulator-dev-lock
